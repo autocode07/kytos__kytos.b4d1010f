@@ -1,0 +1,61 @@
+{% extends "!navbar.html" %}
+
+{% block navbar%}
+  {% if static_page %}
+    {{super()}}
+  {% else %}
+    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".nav-collapse">
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <div class="row sidebar-header">
+
+     <div class="navbar-header">
+       <a class="navbar-brand" href="/">
+        <img src="../../_static/kytos.svg" width="100px" alt="Kytos" title="Kytos">
+       </a>
+     </div><!-- navbar-brand -->
+      <div class="navbar-options collapse navbar-collapse nav-collapse">
+
+        <ul class="nav navbar-nav">
+          <li {% if active == "admin" %} class='active' {% endif %}>
+           <a href="/admin/index.html" title="I'm Admin">
+            <span>I'm an admin</span>
+           </a>
+          </li>
+          <li  {% if active == "developer" %} class='active' {% endif %}>
+           <a href="/developer/index.html" title="I'm Dev">
+            <span>I'm a dev</span>
+           </a>
+          </li>
+        </ul>
+
+        {%- if pagename != "search" %}
+        <form id="search-navbar" class="search-form navbar-right" action="{{ pathto('search') }}" method="get">
+         <div class="form-group has-feedback">
+          <label for="search" class="sr-only">Search</label>
+          <input type="text" name="q" id="search" class="form-control" placeholder="Search" />
+          <span class="glyphicon fa fa-search form-control-feedback"></span>
+         </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+        {%- endif %}
+
+       </div>
+
+    </div>
+    <div class='row'>
+      <div class="row-fluid features-content">
+        {% if active == "home" %}
+          {% set sidebar_content = "index_sidebar.html"%}
+        {% else %}
+          {% set sidebar_content = active+"_sidebar.html"%}
+        {% endif %}
+        {% include sidebar_content %}
+      </div>
+     </div>
+ {% endif %}
+{% endblock %}
